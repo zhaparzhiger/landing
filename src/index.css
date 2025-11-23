@@ -1,0 +1,196 @@
+/**
+ * =====================================
+ *         UI DESIGN SYSTEM
+ * =====================================
+ * 
+ * Project: Premium Digital Agency Landing
+ * Type: Business Card / Lead Generation
+ * 
+ * DESIGN PHILOSOPHY
+ * -----------------
+ * Core Principle: Strict minimalism with maximum trust and conversion focus
+ * Design Style: Russian/International digital studio aesthetic - clean, expensive, confident
+ * Emotion Goal: Professional trust, premium quality, immediate clarity
+ * 
+ * COLOR SYSTEM (HSL FORMAT)
+ * -------------
+ * Deep Blue (Primary): 222 47% 11% - Main background, headers, trust
+ * Slate (Secondary): 215 25% 27% - Secondary elements, text
+ * Pure White: 0 0% 100% - Clean backgrounds, contrast
+ * Bright Blue (CTA): 217 91% 60% - Call-to-action, highlights, energy
+ * Light Blue (Accent): 199 89% 48% - Hover states, secondary accents
+ * Muted Gray: 215 16% 47% - Subtle text, descriptions
+ * 
+ * TYPOGRAPHY
+ * ----------
+ * Display: Inter 700-900 - Bold headlines, confident statements
+ * Body: Inter 400-500 - Clean readable content
+ * Sizes: 14-16px base, 48-72px headlines on desktop
+ * 
+ * INTERACTIONS
+ * ------------
+ * Transitions: 200-300ms ease-out for UI, 400-600ms for dramatic reveals
+ * Hover: Subtle scale (1.02-1.05) + color shift
+ * Scroll: Fade-up animations with stagger
+ * States: Complete coverage - default, hover, active, disabled
+ * 
+ * SPACING & LAYOUT
+ * ----------------
+ * Whitespace: Generous (80-120px vertical sections on desktop)
+ * Grid: 3-column on desktop, 1-column mobile
+ * Max Width: 1280px container, comfortable reading
+ * ====================================
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 25% 27%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 215 20% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 20% 90%;
+    --input: 215 20% 90%;
+    --ring: 217 91% 60%;
+    --radius: 0.5rem;
+    
+    --deep-blue: 222 47% 11%;
+    --slate: 215 25% 27%;
+    --bright-blue: 217 91% 60%;
+    --light-blue: 199 89% 48%;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 0 0% 98%;
+    --card: 215 25% 27%;
+    --card-foreground: 0 0% 98%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 25% 27%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 215 25% 20%;
+    --muted-foreground: 215 16% 65%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 25% 20%;
+    --input: 215 25% 20%;
+    --ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* Custom Keyframe Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    opacity: 1;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  }
+  50% { 
+    opacity: 0.7;
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.8);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+.delay-700 {
+  animation-delay: 700ms;
+}
